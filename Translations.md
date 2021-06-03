@@ -71,8 +71,8 @@ For a better translation, it is often useful to know the context in which a term
   * model:ir.ui.**menu**,name:account.menu_finance_entries: _the name of the finance menu_
   * model:ir.**filters**,name:crm.filter_usa_lead: _the search filter for leads from USA_
   * model:ir.model.fields.**selection**,crm.selection__crm_lead2opportunity_partner__name__convert _one the possible value in a selection field of CRM_
-  * **code**:addons/hr/models/hr**.py**:0: _a text inside the python code (e.g. an error message for the user). The path `addons/hr/models/hr.py:119` indicates the file of hr module_
-  *  **code**:addons/project/static/src/js/project_form**.js**:0 _a text inside a javascript file (e.g. button labels, dynamic content).
+  * **code**:addons/hr/models/hr **.py**:0: _a text inside the python code (e.g. an error message for the user). The path `addons/hr/models/hr.py:119` indicates the file of hr module_
+  *  **code**:addons/project/static/src/js/project_form **.js**:0 _a text inside a javascript file (e.g. button labels, dynamic content).
 
 But in the end, the best way is often to check on a Odoo instance directly. To do so, the easiest is probably to use the [Runbot](http://runbot.odoo.com/runbot), where you can test the different Odoo installations with all modules installed.
 
