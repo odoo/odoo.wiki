@@ -7,24 +7,18 @@ is:
 ```json
 {
     "env": {
-        "commonjs": true,
+        "browser": true,
         "es6": true
     },
-    "parser": "babel-eslint",
     "parserOptions": {
-        "ecmaVersion": 6,
-        "sourceType": "module",
-        "ecmaFeatures": {
-            "jsx": false,
-            "modules": true,
-            "experimentalObjectRestSpread": true
-        }
+        "ecmaVersion": 8,
+        "sourceType": "module"
     },
     "extends": "eslint:recommended",
     "rules": {
         "array-bracket-spacing": ["warn", "never"],
         "brace-style": "warn",
-        "camelcase": ["warn", {"properties": "never"}],
+        // "camelcase": ["warn"],
         "comma-dangle": ["off"],
         "comma-spacing": ["warn", {"before": false, "after": true}],
         "curly": ["warn"],
@@ -41,7 +35,7 @@ is:
         "no-unused-expressions": ["warn"],
         "no-unused-vars": ["warn", {"args": "none"}],
         "no-use-before-define": ["warn", "nofunc"],
-        "object-curly-spacing": ["warn", "never"],
+        "object-curly-spacing": ["off", "never"],
         "quotes": ["off", "double"],
         "semi": ["error", "always"],
         "semi-spacing": ["warn", {"before": false, "after": true}],
@@ -51,17 +45,12 @@ is:
         "space-in-parens": ["warn", "never"]
     },
     "globals": {
-        "openerp": true, "odoo": true, "CKEDITOR": true, "we3": true,
+        "openerp": true, "odoo": true, "owl": true, "we3": true,
 
-        "$": false, "jQuery": false, "_": false, "google": false, "window": false,
-        "setTimeout": false, "clearTimeout": false, "document": false, "console": false,
-        "QUnit": false, "moment": false, "FileReader": false, "nv": false, "d3": false,
-        "ace": false, "Option": false, "py": false, "XMLHttpRequest": false,
-        "setInterval": false, "clearInterval": false, "Image": false, "jstz": false,
-        "ZeroClipboard": false, "sessionStorage": false, "Node": false, "history": false,
-        "gapi": false, "Event": false, "Gravitec": false, "navigator": false,
-        "OneSignal": false, "PDFJS": false, "ClipboardJS": false, "PDFSlidesViewer": false,
-        "MutationObserver": false, "Element": false, "URL": false
+        "$": false, "jQuery": false, "_": false, "google": false,
+        "QUnit": false, "moment": false, "nv": false, "d3": false, "ace": false,
+        "py": false, "gapi": false, "PDFJS": false, "ClipboardJS": false,
+        "PDFSlidesViewer": false
     }
 }
 ```
