@@ -11,14 +11,14 @@ is:
         "es6": true
     },
     "parserOptions": {
-        "ecmaVersion": 8,
+        "ecmaVersion": 10, // /!\ RegExp lookbehind assertions of ES9 are however not supported on Safari, do not use them.
         "sourceType": "module"
     },
     "extends": "eslint:recommended",
     "rules": {
         "array-bracket-spacing": ["warn", "never"],
         "brace-style": "warn",
-        // "camelcase": ["warn"],
+        // "camelcase": ["warn"], // Respect that rule for new lines but enabling it generates many linter errors in old files
         "comma-dangle": ["off"],
         "comma-spacing": ["warn", {"before": false, "after": true}],
         "curly": ["warn"],
@@ -50,9 +50,10 @@ is:
         "$": false, "jQuery": false, "_": false, "google": false,
         "QUnit": false, "moment": false, "nv": false, "d3": false, "ace": false,
         "py": false, "gapi": false, "PDFJS": false, "ClipboardJS": false,
-        "PDFSlidesViewer": false
+        "PDFSlidesViewer": false,
     }
 }
+
 ```
 
 # Generic guidelines
