@@ -89,16 +89,20 @@ Please refer to the [Transifex client documentation](http://docs.transifex.com/c
 
 When will my translations appear in the software (or in GitHub)?
 ----------------------------------------------------------------
-Submitted translations are then pulled regularly in the Odoo source code, and will therefore appear automatically in the source code of Odoo stable branches and Odoo installation packages ([nightly builds](https://nightly.odoo.com)).  
-The expected synchronization frequency is as follows:
 
- * **14.0**, **13.0** and **12.0:** weekly (on Sundays)
- * **11.0:** monthly
+The translations are synchronised from Transifex to Github every Sunday. The availibility of the translation depends of the way your Odoo instance is installed:
+- Hosted on odoo.com: automatically done on Monday or Tuesday
+- Source install: fetch the latest source from github
+- Packaged install: download the latest [nightly builds](https://nightly.odoo.com) on Monday
 
-Is it possible to modify master terms in Odoo?
+After updating the installation, an administrator has to reload the language in the menu **Settings > Languages > Add Language**.
+![update-translation](https://user-images.githubusercontent.com/564822/176891259-c463cda1-e7f4-4649-9692-32b1dc423a7f.png)
+
+
+Is it possible to modify source terms in Odoo?
 ----------------------------------------------
-We prefer not to do it for stable Odoo versions at all. Changing the master terms (even a simple typo) would discard every existing translation for this term.
-It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing master terms in the development version (`master`), however.
+We prefer not to do it for stable Odoo versions at all. Changing the source terms (even a simple typo) would discard every existing translation for this term.
+It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing source terms in the development version (`master`), however.
 
 Adding new terms when suggesting fixes in stable versions
 ---------------------------------------------------------
