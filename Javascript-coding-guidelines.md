@@ -120,11 +120,9 @@ you should use:
 
 * Object definition on more than one line: each element should have a trailing comma
 
-* strings: double quotes for all textual strings (such as `"Hello"`), and single quotes for all other strings, such as a css selector `'.o_form_view'`
+* strings: double quotes for all strings (such as `"Hello"`), unless they would require escaping quotes, in which case you may use the alternate quote type or a template string (eg: `'He said "I love you"'` or `` `don't say "yes" too quickly` ``)
 
-* Always use `this._super.apply(this, arguments);`
-
-* Keys in an object: ordered by alphabetic order
+* Always call the super method (`this._super(...arguments);` in widgets, `super.methodName(...arguments)` in ES6 classes)
 
 * no assignation hidden in a statement: 
 
