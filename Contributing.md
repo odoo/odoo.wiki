@@ -74,7 +74,7 @@ Making Pull Requests
 Against which version should I submit a patch?
 ----------------------------------------------
 
-|What                              |12.0|13.0|14.0|15.0|master|
+|What                              |13.0|14.0|15.0|16.0|master|
 |----------------------------------|----|---|----|----|------|
 |Bug fix                           |❌   |✓  |✓   |✓   |❌     |
 |Localizations                     |❌   |✓  |✓   |✓   |✓     |
@@ -83,9 +83,6 @@ Against which version should I submit a patch?
 
 **Important:** **Please do NOT create pull requests with the same patch on multiple target branches.**
 Fixes made in LTS versions (currently 13.0, 14.0, 15.0) will be forward ported to upper versions. 
-
-Here is how you see/change the target branch for your PR:
-![Submitting against the right version](https://raw.githubusercontent.com/odoo/odoo/master/doc/_static/pull-request-version.png)
 
 
 
