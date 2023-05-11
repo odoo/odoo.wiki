@@ -29,7 +29,7 @@ As an Odoo employee, how to review external (and internal) pull requests:
 
 ## Commit message?
 
-- See [Commit Message Guidelines](https://www.odoo.com/documentation/12.0/reference/guidelines.html#commit-message-structure)
+- See [Commit Message Guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-structure)
 - In 90% of the time, the commit message does not respect our guidelines, don't be lazy, change it!
 - Explain the **why**, not **what**
 
