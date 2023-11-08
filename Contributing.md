@@ -74,7 +74,7 @@ Making Pull Requests
 Against which version should I submit a patch?
 ----------------------------------------------
 
-|What                              |13.0|14.0|15.0|16.0|master|
+|What                              |14.0|15.0|16.0|17.0|master|
 |----------------------------------|----|---|----|----|------|
 |Bug fix                           |❌   |✓  |✓   |✓   |❌     |
 |Localizations                     |❌   |✓  |✓   |✓   |✓     |
@@ -82,7 +82,7 @@ Against which version should I submit a patch?
 
 
 **Important:** **Please do NOT create pull requests with the same patch on multiple target branches.**
-Fixes made in LTS versions (currently 13.0, 14.0, 15.0) will be forward ported to upper versions. 
+Fixes made in LTS versions (currently 15.0, 16.0, 17.0) will be forward ported to upper versions. 
 
 
 
