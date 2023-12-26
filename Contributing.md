@@ -69,7 +69,7 @@ Making Pull Requests
 8. Minimal commits! Rebase and squash your changes whenever you modify your PR and before submitting
 9. No conflicts! Rebase off the target branch just before submitting
 10. After [Runbot](http://runbot.odoo.com/runbot) verifies your PR, fix anything that breaks the tests
-
+11. [Write a test](https://www.odoo.com/documentation/master/developer/reference/backend/testing.html) to reproduce the issue if possible. Not mandatory in all cases but it will speedup the review if needed.
 
 Against which version should I submit a patch?
 ----------------------------------------------
