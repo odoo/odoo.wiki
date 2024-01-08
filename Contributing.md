@@ -122,14 +122,13 @@ New releases will have a stabilization period of a couple of month when modifica
 
 How can I improve the documentation?
 ------------------------------------
-There is two documentations for Odoo. The [Technical](https://www.odoo.com/documentation/) and the [Functional](https://www.odoo.com/documentation/user/) documentation. Both are written in [reStructuredText](http://docutils.sourceforge.net/rst.html) and open to contributions.
 
-The technical is stored inside the [`doc` folder](https://github.com/odoo/odoo/tree/11.0/doc) and the user documentation is on a different repository [odoo/documentation-user](https://github.com/odoo/documentation-user).
-
-To correct or improve the documentation, simply create a pull request with your changes on the appropriate repository.
+[Odoo documentation](https://odoo.com/documentation) is managed on a [dedicated repository](https://github.com/odoo/documentation).
+Please report issues and suggest improvements related to the documentation there.
 
 Why was my issue closed without merging?
 ----------------------------------------
+
 A pull request is closed when it will not be merged into odoo. This will typically happens if the fix/issue:
 
 * is not relevant to Odoo development (label *invalid*)
