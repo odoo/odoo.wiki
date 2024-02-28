@@ -188,7 +188,7 @@ Examples
     > robodoo rebase-merge r+
 3. @robodoo rebases and creates a merge commit with the PR title and body as commit message
 
-### multiple commits with a rebase and fast-forward
+### Multiple commits with a rebase and fast-forward
 
 1. @alice creates a PR with multiple commits and good commit messages. She asks a review to @bob
 2. @alice wants the commits to be fast-forwarded, she sets the merge method
