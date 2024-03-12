@@ -7,6 +7,8 @@ We provide tooling in the web module to lint and prettify files that you have ch
 * Install the node modules required to lint your code.
 * Changes your git config's `core.hooksPath` to point towards `/web/tooling/hooks` to enable our pre-commit hook.
 
+Make sure that the node version that you're using is up to date, some popular linux distros have a tendency to only have wildly out of date (sometimes no longer supported) versions of node in their official repos. Some of the modules used by the tooling rely on recent JavaScript features and the tooling will simply crash if your node version is too old.
+
 The pre-commit hook does the following:
 * Check if your current branch name starts with "master". If not, the pre-commit hook does nothing. See the note further down as to why we do not lint files in stable.
 * Check if the package.json at the root of the repository is up to date with the one in the tooling folder, if not, it reloads the tooling (disables it and enables it again)
