@@ -19,7 +19,7 @@ When reporting an issue or creating a pull request, please **use the following t
 
 Impacted versions:
  
- - 11.0
+ - 17.0
  
 Steps to reproduce:
  
@@ -52,19 +52,18 @@ If you have a code error (a.k.a. traceback), do include it in your bug report us
     ```
 If you are reporting some client-side failure and you include client-side logs, **you must enable the developer mode with assets before you paste the logs**:
 
-* In Odoo >= 10.0: Go to `Settings > Activate the developer mode (with assets)`.
-* In Odoo < 10.0: Click on your user menu (top right corner) `> About > Activate the developer mode`.
+* Go to `Settings > Activate the developer mode (with assets)`.
 
 Otherwise, your logs would come from the compressed version of the ECMAScript (a.k.a. JavaScript) sources, which means they would be **completely useless**.
 
 Making Pull Requests
 --------------------
-1. Make sure you have [signed the CLA](https://www.odoo.com/sign-cla)
-2. Make sure you target [the right branch](#against-which-version-should-i-submit-a-patch)
-3. Keep your changes minimal, and strictly related to your issue (make other PRs if needed)
-4. Match the style of the surrounding code, in terms of whitespace, wrapping, etc.
-5. There are restrictions on the kind of [changes allowed in stable series](#what-does-stable-mean)
-6. Explain **why** you are doing a change, not **what** (should be understandable from the diff)
+1. Make sure you target [the right branch](#against-which-version-should-i-submit-a-patch)
+2. Keep your changes minimal, and strictly related to your issue (make other PRs if needed)
+3. Match the style of the surrounding code, in terms of whitespace, wrapping, etc.
+4. There are restrictions on the kind of [changes allowed in stable series](#what-does-stable-mean)
+5. Explain **why** you are doing a change, not **what** (should be understandable from the diff)
+6. If not done already, [sign the CLA](https://www.odoo.com/sign-cla) in your PR
 7. Do not use Pull Requests to update translations, this is done using [an external system](https://github.com/odoo/odoo/wiki/Translations)
 8. Minimal commits! Rebase and squash your changes whenever you modify your PR and before submitting
 9. No conflicts! Rebase off the target branch just before submitting
