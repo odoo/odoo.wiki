@@ -19,8 +19,8 @@ Odoo workflow
 
 1. Create your PR
 2. Squash appropriate commits to keep only meaningful ones
-3. Write commit messages respecting the [commit guidelines](https://www.odoo.com/documentation/master/developer/misc/other/guidelines.html#git)
-4. If your PR contains more than one commit, clean the pull request description to match the [commit guidelines](https://www.odoo.com/documentation/master/developer/misc/other/guidelines.html#git) too (it will be used as the merge commit message)
+3. Write commit messages respecting the [commit guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-structure)
+4. If your PR contains more than one commit, clean the pull request description to match the [commit guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-full-description) too (it will be used as the merge commit message)
 5. Ask a review to one of the authorized reviewers
 
 ### For a reviewer
@@ -145,7 +145,7 @@ Examples
 ### Merge a community's contribution
 
 1. @alice (community member) creates a PR and asks a review to @bob
-2. @bob (reviewer) wants to slightly clean up the PR to apply code/commit [guidelines](https://www.odoo.com/documentation/15.0/developer/misc/other/guidelines.html#git)
+2. @bob (reviewer) wants to slightly clean up the PR to apply code/commit [guidelines](https://www.odoo.com/documentation/master/contributing/development/coding_guidelines.html)
 3. As @alice, by default, [allows commits](https://blog.github.com/2016-09-07-improving-collaboration-with-forks/) in her branch when creating a PR, @bob can add the remote, fetch and checkout the branch (or, if he is lazy, use [an alias](https://github.com/mart-e/odoo-scripts/blob/039ce2358cb60387dfd00e302721f7c6edcbbe7d/git/config#L29-L72) to set in his `~/.gitconfig` to do the same)
 
     > ```
