@@ -2,7 +2,10 @@
   * [For developers](#for-a-developer)
   * [For reviewers](#for-a-reviewer)
   * [Commands](#available-commands)
-    * [Merge mode configuration](#merge-modes)
+    * [authors and reviewers](#for-authors-and-reviewers)
+    * [all reviewers](#for-reviewers-and-delegate-reviewers)
+    * [intrinsic-reviewers](#for-reviewers)
+    * [Other / All](#other)
 * [Forward Port Workflow](#forward-port)
   * [Commands](#commands)
   * [Conflict](#interrupted-chain)
@@ -11,17 +14,22 @@
 Introduction
 ------------
 
-The merge bot is a tool to orchestrate pull requests merging into the stable branches of Odoo.
+The merge bot is a tool to orchestrate the integration of pull requests (PR) into the reference branches of Odoo. Its goal is to ensure every PR is tested, approved, and cleanly integrates, although it does rely on tests and code being deterministic to work correctly.
+
+The mergebot works by tracking the progress of PRs through a validation pipeline, then *staging* them by merging a bunch of PRs into a *staging* branch, testing that, and merging those PRs into the branch on success.
+
+If the staging fails, the mergebot will *split* the staging and stage the splits to try to find out if there is a specific PR at issue, and put it in the *error state*.
 
 Odoo workflow
 -------------
+
 ### For a developer
 
 1. Create your PR
 2. Squash appropriate commits to keep only meaningful ones
 3. Write commit messages respecting the [commit guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-structure)
-4. If your PR contains more than one commit, clean the pull request description to match the [commit guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-full-description) too (it will be used as the merge commit message)
-5. Ask a review to one of the authorized reviewers
+4. If your PR contains more than one commit, clean the pull request description to match the [commit guidelines](https://www.odoo.com/documentation/master/contributing/development/git_guidelines.html#commit-message-full-description) too (it may be used as the merge commit message)
+5. Ask a review to one of the authorized reviewers (see with your team gooroo for the reviewers for your team and tasks)
 
 ### For a reviewer
 
@@ -35,77 +43,131 @@ Available Commands
 
 A command string is a line **starting** with the mergebot's name (**robodoo**, `@` prefix optional) and followed by various commands.
 
+### For Authors and reviewers
+
 * **retry**
 
-  resets a PR in error mode to ready for staging
+  If the mergebot attempts to integrate the PR and gets an error, it
+  will put the PR in *error state*.
 
-  can be used by a reviewer or the PR author to re-stage the PR after
-  it's been updated or the target has been updated & fixed.
+  If you determine that the failure was not related to your PR e.g.
+  it was caused by a *flaky test* (a test which is partially
+  non-deterministic and may succeed or fail for reasons unrelated code
+  changes), then you can **retry** it to remove the error status and
+  make it ready for staging again.
 
-* **r(eview)+**
-
-  approves a PR, can be used by a reviewer or delegate reviewer
-
-  submitting an "approve" review implicitly r+'s the PR
+  **Note**: if you need to update the PR, it will automatically be
+  reset and does not need to be reset.
 
 * **r(eview)-**
 
-  removes approval from a PR, allows un-reviewing a PR in error (staging
-  failed) so it can be updated and re-submitted
+  Removes approval from a PR. Most useful after noticing an error or
+  issue with the PR, to ensure it does not get needlessly staged (or
+  worse incorrectly merged).
 
-  if a PR is staged and unreviewed, the staging is cancelled
+  Can be used to remove a PR from staging after noticing that it
+  causes the staging to fail deterministically. In that case it is
+  recommended to warn [the runbot team][runbot] to validate the
+  findings and reset stagings.
 
-* **delegate=\<users\>**
+* **r(eview)+**
 
-  adds the specified users as reviewers for this pull request. Can be used by
-  reviewers
+   See [forward-port commands](#commands)
 
-  `<users>` is a comma-separated list of github usernames (no `@` prefix)
+### For reviewers and delegate reviewers
+
+* **r(eview)+**
+
+  Approves a PR.
 
 * **delegate+**
 
-  shortcut for `delegate=<pr-author>`
+  Shortcut for `delegate=<pr-author>`, the most common form of
+  delegation. Can be used to request a few fixes from an author but
+  then let them merge the PR at their convenience.
 
-* **p(riority)=2|1|0**
+* **delegate=\<users\>**
 
-  sets the priority to normal (2), pressing (1) or urgent (0),
-  lower-priority PRs are selected first and batched together, can be
-  used by reviewers
+  Gives these rights to the specified users (as a comma-separated list
+  of github usernames).
 
-  * priority 2 (the default) means the PR will be staged after other priorities
-    *and splits*
-  * priority 1 means the PR will be staged before splits
-  * priority 0 is similar to priority 1 but stages without needing approval
-    (review) or runbot to pass on the PR, "unreviewing" (`r-`) such a PR
-    automatically re-sets it to `p=1`
+#### merge method
 
-* **override=\<status\>**
-
-  Allows overriding whatever status was automatically generated for a branch.
-  The override is persistently linked to the pull request, status updates on the
-  PR will be ignored. Example: `override=ci/security`
-
-  Override rights must be configured individually on users, for each status to be overridden ;
-  they are purposely independent from general review rights.
-
-### merge modes
-
-When a PR contains more than one commit, a merge method has to be selected:
-* **merge**
-
-  integrates the PR via a regular merge commit, without rebasing, the PR title
-  and body are used to create the message of the merge commit
+When a PR contains more than one commit, a merge method has to be selected
+to tell the mergebot *how* to integrate it, these methods are:
 
 * **rebase-merge**
 
-  rebases the PR then integrates it via a regular merge commit, the PR title and
-  body are used to create the message of the merge commit
+  Rebases the PR then integrates it via a regular merge commit, the PR title and
+  body are used to create the message of the merge commit.
+
+* **merge**
+
+  Integrates the PR via a regular merge commit, without rebasing, the PR title
+  and body are used to create the message of the merge commit.
 
 * **rebase-ff**
 
-  rebases the PR then integrates it via a fast-forward (all the commits of
-  the PR are copied to the target), this is the behaviour when the PR has a
-  single commit as well
+  Rebases the PR then integrates it via a fast-forward (all the commits of
+  the PR are copied to the target).
+
+* **squash**
+
+  Squashes the entire PR to a single commit, using the PR title and body to
+  create the commit message.
+
+### For Reviewers
+
+"Intrinsic" review rights offer additional commands delegation does not.
+Note that depending on team, workflow, and individual, intrinsic review
+rights may be granted to only a user's PRs, only other users' PRs, or
+both. The commands below only apply to PRs the user has intrinsic review
+rights to (whether their own or others')
+
+Note that these commands affect all employees significantly and should be
+used with care, ideally not at all or after concertation with [the runbot
+team][runbot]
+
+* **cancel=staging**
+
+  Configures the pull request to cancel stagings any time it becomes ready.
+  Avoids having to wait for PRs which require haste, but will severely
+  impact others if the PR has to be retried multiple times.
+
+#### Priorities
+
+By default, ready PRs are selected for staging arbitrarily. Priority
+commands allow tuning this behaviour:
+
+* **default**
+
+  Resets a PR to its default behaviour of being picked whenever it is
+  picked.
+
+* **priority**
+
+  Tries to stage this PR first (alongside other **priority** PRs). If the
+  staging still has room when all priority PRs have been staged, fills
+  it with **default** PRs.
+
+* **alone**
+
+  Tries to stage this PR first (alongside other **alone** PRs). Does *not*
+  fill stagings with non-alone PRs afterwards. This should be reserved for
+  *urgent* PRs.
+
+### Other
+
+* **override=\<status name\>**
+
+  Allows overriding whatever status was sent by the runbot or CI.
+
+  The override is persistently linked to the pull request, updates to the pull
+  request (status or code) will not reset them. Example: `override=ci/style`
+
+  Override rights are orthogonal from general review rights and are configured
+  separately, so it is possible to have override rights on a status without even
+  being a reviewer, and the other way around.
 
 Examples
 --------
@@ -204,37 +266,65 @@ Examples
 Forward-port
 ------------
 
-A branch should target the [lowest version](https://github.com/odoo/odoo/wiki/Contributing#against-which-version-should-i-submit-a-patch) where the bug is reproducible and then be forward ported to upper versions.
+Most pull requests will be merged to the development branch (usually "master"
+or "main"). However for some changes, or for bug fixes, the pull request should
+target the [lowest version](https://github.com/odoo/odoo/wiki/Contributing#against-which-version-should-i-submit-a-patch)
+where the bug is reproducible.
 
-The forward ports are automatically created by [`@fw-bot`](https://github.com/fw-bot) once your PR is merged. The following commands need to be specified _before_ the merge, otherwise the bot can not take them into account.
-
-Forward-ported pull-requests automatically get the same [merge mode](#merge-modes)
-as their original.
+Once merged, the change will then be automatically *forward-ported* (copied
+to the next branch) up to a limit (the development branch by default).
 
 #### Commands
+
+Unless otherwise specified, forward-port commands have to be specified on the
+original ("source") pull request, and can be used by the author of that PR.
 
 * **up to `<version>`**
 
   To use on the original PR before it is merged.
 
-  Allows setting a forward port limit (e.g. `up to 12.0`), by default a pull request is forward-ported to all still-supported later versions. The limit is *inclusive*.
+  Allows setting a forward port limit (e.g. `up to 12.0`): by default a pull request is forward-ported to all still-supported later versions. The limit is *inclusive*.
 
   Forward-port can be disabled by providing the original PR's target as limit e.g. if the PR was created targeting 10.0, specifying `up to 10.0` will not do any forward-porting.
 
-* **ignore**
+* **r(eview)+**
 
-  To use on the original PR before it is merged. Disables the forward-port of this PR (similar to specifying *up to `<pr target>`*)
+  Can be used on any forward-port. Will approve that forward-port and any
+  non-detached ancestor (predecessor in the forward-port sequence). This
+  allows authors to merge changes as-forward-ported since the original was
+  properly validated.
+
+  A forward-port is detached if it is in conflict or has been updated since
+  it was created. In that case it has to be approved
+  [the normal way](#for-reviewers-and-delegate-reviewers).
+
+  **Note**: delegation partially persists through approval, if a user is
+  delegated on a source PR then they have approval rights on all forward
+  ports.
+
+* **fw=no**
+
+  Alias for `up to <target branch>`, disables the forward-port of this PR.
+
+* **fw=skipci**
+
+  By default, once a PR is forward-ported the mergebot will wait for its
+  *required statuses* to be valid before creating the next forward-port.
+  This limits the number of active invalid pull requests and the number of
+  builds required.
+
+  This setting instructs the mergebot to create all the forward-ports
+  eagerly without waiting.
+
+* **fw=default**
+
+  Resets the previous setting back to waiting for statuses for each forward-port.
 
 * **close**
 
-  Allows closing forward-port pull requests if you're the author of the original,
-  even if you can't normally close PRs (no write access to the repository).
-
-* **r+**
-
-  To be done on the last PR that has to be merged.
-  All the PR targeting the previous versions will be merged.
-  Can be done by anyone having robodoo r+ rights and the author of the source PR.
+  As the author of the original pull request may not have write access to the
+  repository where forward-ports are created, this requests the mergebot close
+  their PR on their behalf.
 
 #### Example:
 
@@ -274,7 +364,7 @@ A forward-port pull-request can be *edited* by pushing commits to it (either
 pushing new commits or editing and force-pushing commits). This puts the
 pull-request into a *semi-manual mode*:
 
-* the pull-request will have to be approved via the *merge bot*
+* the pull-request will have to be approved via [the normal mergebot workflow](#odoo-workflow)
 * the forward-port process will then resume up to the limit originally configured
   (if any)
 * if the edited pull-request already has forward-port descendants, those
@@ -286,3 +376,5 @@ pull-request into a *semi-manual mode*:
 4. If the v11.3 runbot is green, a PR is created in v12.0.
 4. If the v12.0 PR fails because of a merge conflict, solve the conflict manually and ask @robodoo to merge it when ready. You will also need to @fw-bot r+ the 11.3 PR (so all PRs of the chain up to 11.3 are merged)
 5. The @fw-bot will create a PR in version 12.3 based on the 12.0 port (in essence, it's the 12.0 PR that is now being forward-ported, the 11.0 PR is closed).
+
+[runbot]: https://discord.com/channels/678381219515465750/704997651833159831
