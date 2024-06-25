@@ -70,10 +70,6 @@ A command string is a line **starting** with the mergebot's name (**robodoo**, `
   recommended to warn [the runbot team][runbot] to validate the
   findings and reset stagings.
 
-* **r(eview)+**
-
-   See [forward-port commands](#commands)
-
 ### For reviewers and delegate reviewers
 
 * **r(eview)+**
