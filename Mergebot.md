@@ -3,8 +3,8 @@
   * [For reviewers](#for-a-reviewer)
   * [Commands](#available-commands)
     * [authors and reviewers](#for-authors-and-reviewers)
-    * [all reviewers](#for-reviewers-and-delegate-reviewers)
-    * [intrinsic-reviewers](#for-reviewers)
+    * [reviewers and delegates](#for-reviewers-and-delegate-reviewers)
+    * [reviewers](#for-reviewers)
     * [Other / All](#other)
 * [Forward Port Workflow](#forward-port)
   * [Commands](#commands)
@@ -70,7 +70,7 @@ A command string is a line **starting** with the mergebot's name (**robodoo**, `
   recommended to warn [the runbot team][runbot] to validate the
   findings and reset stagings.
 
-### For reviewers and delegate reviewers
+### For reviewers and delegates
 
 * **r(eview)+**
 
@@ -113,12 +113,6 @@ to tell the mergebot *how* to integrate it, these methods are:
   create the commit message.
 
 ### For Reviewers
-
-"Intrinsic" review rights offer additional commands delegation does not.
-Note that depending on team, workflow, and individual, intrinsic review
-rights may be granted to only a user's PRs, only other users' PRs, or
-both. The commands below only apply to PRs the user has intrinsic review
-rights to (whether their own or others')
 
 Note that these commands affect all employees significantly and should be
 used with care, ideally not at all or after concertation with [the runbot
