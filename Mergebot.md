@@ -319,7 +319,7 @@ original ("source") pull request, and can be used by the author of that PR.
 #### Example:
 
 1. Create a branch in v16, create a PR.
-2. Follow the usual review process with @robodoo and with an optional fw-odoo command
+2. Follow the usual review process with @robodoo and with an optional forward-port command
 
     > @robodoo up to saas-17.2 r+
 
