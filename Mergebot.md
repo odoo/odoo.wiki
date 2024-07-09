@@ -363,6 +363,6 @@ pull-request into a *semi-manual mode*:
 3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17
 4. If the v17 runbot is green, a PR is created in v17.1.
 4. If the v17.1 PR fails because of a merge conflict, solve the conflict manually and ask @robodoo to merge it when ready. You will also need to @robodoo r+ the v17 PR (so all PRs of the chain up to v17 are merged)
-5. The @fw-bot will create a PR in version v17.2 based on the v17.1 port (in essence, it's the v17.1 PR that is now being forward-ported, the v16 PR is closed).
+5. The @robodoo will create a PR in version v17.2 based on the v17.1 port (in essence, it's the v17.1 PR that is now being forward-ported, the v16 PR is closed).
 
 [runbot]: https://discord.com/channels/678381219515465750/704997651833159831
