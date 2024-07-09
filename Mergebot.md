@@ -318,18 +318,16 @@ original ("source") pull request, and can be used by the author of that PR.
 
 #### Example:
 
-1. Create a branch in v11, create a PR.
+1. Create a branch in v16, create a PR.
 2. Follow the usual review process with @robodoo and with an optional fw-odoo command
 
-    > @robodoo r+
-    >
-    > @fw-bot up to saas-12.3
+    > @robodoo up to saas-17.2 r+
 
-3. As soon as the PR is merged, the @fw-bot will create a PR in version N + 1, in this case v11.3
-4. If the v11.3 runbot is green, a PR is created in v12.0.
-5. If the v12 runbot is green, a PR is created in v12.3 (the specified limit).
-8. When the v12.3 runbot is green, you can proceed on the PR for v12.3: "@fw-bot r+"
-9. Every forward port PR, from v11.3 to v12.3 will be merged
+3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17
+4. If the v17 runbot is green, a PR is created in v17.1.
+5. If the v17.1 runbot is green, a PR is created in v17.2 (the specified limit).
+8. When the v17.2 runbot is green, you can proceed on the PR for v17.2: "@robodoo r+"
+9. Every forward port PR, from v17 to v17.2 will be merged
 
 ### Interrupted chain
 If runbot fails on a forward-port PR, the chain will get interrupted as the bot
@@ -361,10 +359,10 @@ pull-request into a *semi-manual mode*:
   descendants will automatically get updated to match
 
 #### Example:
-1. Create a branch in v11, create a PR and r+ it
-3. As soon as the PR is merged, the @fw-bot will create a PR in version N + 1, in this case v11.3
-4. If the v11.3 runbot is green, a PR is created in v12.0.
-4. If the v12.0 PR fails because of a merge conflict, solve the conflict manually and ask @robodoo to merge it when ready. You will also need to @fw-bot r+ the 11.3 PR (so all PRs of the chain up to 11.3 are merged)
-5. The @fw-bot will create a PR in version 12.3 based on the 12.0 port (in essence, it's the 12.0 PR that is now being forward-ported, the 11.0 PR is closed).
+1. Create a branch in v16, create a PR and r+ it
+3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17
+4. If the v17 runbot is green, a PR is created in v17.1.
+4. If the v17.1 PR fails because of a merge conflict, solve the conflict manually and ask @robodoo to merge it when ready. You will also need to @robodoo r+ the v17 PR (so all PRs of the chain up to v17 are merged)
+5. The @fw-bot will create a PR in version v17.2 based on the v17.1 port (in essence, it's the v17.1 PR that is now being forward-ported, the v16 PR is closed).
 
 [runbot]: https://discord.com/channels/678381219515465750/704997651833159831
