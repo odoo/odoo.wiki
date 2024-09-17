@@ -13,7 +13,7 @@ Transifex provides a web-based translation interface, which can be used to trans
 * Web-based, accessible everywhere for anyone, and does not require any developer skill
 * Offers a Translation Memory that automatically translates similar terms present in other versions and modules
 * Provides collaborative reviewing features, and allows marking the terms that one thinks should be reviewed by other translators
-* Automatically synchronized with the source code files (.pot) containing the translations, removing the the need for manual updates
+* Automatically synchronized with the source code files (.pot) containing the translations, removing the need for manual updates
 
 ![transifex-join](https://user-images.githubusercontent.com/564822/44791036-05c9dd80-aba1-11e8-8918-b6372ceebbb7.png)
 
