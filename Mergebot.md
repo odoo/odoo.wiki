@@ -167,7 +167,7 @@ Examples
 1. @alice creates a PR, write a good commit message and asks a review to @bob
 2. @bob writes a message to approve the PR
 
-   > robodoo review+
+   > robodoo r+
 3. @robodoo rebases and merges the PR
 
 ### Delegation
@@ -178,7 +178,7 @@ Examples
    > robodoo delegate=carol
 3. @carol agrees with the PR and approves
 
-   > robodoo r+ :+1:
+   > robodoo r+
 4. @robodoo rebases and merges the PR
 
 ### Error
@@ -208,7 +208,7 @@ Examples
 
 4. Once the PR is ready, @bob approves the amended version
 
-     > robodoo review+
+     > robodoo r+
 
 5. @robodoo rebases and merges the PR
 
