@@ -57,7 +57,7 @@ myFunction(value);
 ```
 # Documentation
 
-* Use JSDoc comments to document your functions and methods (see http://usejsdoc.org/).
+* Use JSDoc comments to document your functions and methods (see http://jsdoc.app).
 * For method overrides, use the `@override` tag in the JSDoc. You may mention which parent class' method is overridden:
 
 ```javascript
