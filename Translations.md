@@ -20,12 +20,12 @@ Transifex provides a web-based translation interface, which can be used to trans
 After registering on Transifex, you can access the translations for any Odoo project on the [**organisation page**](https://www.transifex.com/organization/odoo)
 
 Links to the current Odoo translations:
+* [Version 18.0](https://www.transifex.com/odoo/odoo-18/)
 * [Version 17.0](https://www.transifex.com/odoo/odoo-17/)
 * [Version 16.0](https://www.transifex.com/odoo/odoo-16/)
-* [Version 15.0](https://www.transifex.com/odoo/odoo-15/)
+* [Documentation 18.0](https://www.transifex.com/odoo/odoo-18-doc/)
 * [Documentation 17.0](https://www.transifex.com/odoo/odoo-17-doc/)
 * [Documentation 16.0](https://www.transifex.com/odoo/odoo-16-doc/)
-* [Documentation 15.0](https://www.transifex.com/odoo/odoo-15-doc/)
 
 ![transifex-project](https://user-images.githubusercontent.com/564822/44791066-19754400-aba1-11e8-91cc-f97fc86f74b8.png)
 
@@ -103,28 +103,6 @@ Is it possible to modify source terms in Odoo?
 ----------------------------------------------
 We prefer not to do it for stable Odoo versions at all. Changing the source terms (even a simple typo) would discard every existing translation for this term.
 It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing source terms in the development version (`master`), however.
-
-Adding new terms when suggesting fixes in stable versions
----------------------------------------------------------
-As part of a fix, it is sometimes necessary to introduce new error messages or terms that will appear in the UI of Odoo (e.g. automatic emails, etc.).
-
-For such cases, the internationalization files should be manually updated to include the new terms. This should be ideally done manually to avoid a large diff in the master terms file of the module(s) in question.
-
-For example, if you modify the `sale` module through a bugfix that raises a new error message:
-```python
-# some code
-if order.state == 'draft':
-    raise UserError(_('Sorry, this is not allowed for draft orders.'))
-```
-then that same bugfix pull request should include the following modification in the `sale/i18n/sale.pot` terms file:
-```pot
-#. module: sale
-#: code:addons/sale/models/sale.py:456
-#, python-format
-msgid "Sorry, this is not allowed for draft orders."
-msgstr ""
-```
-Note that source terms are sorted alphabetically in the `.pot` file and should remain so to avoid duplicates. Make sure to include your term at the correct place.
 
 How to translate my chart of account into multiple languages?
 -------------------------------------------------------------
