@@ -3,7 +3,7 @@
   * [For reviewers](#for-a-reviewer)
   * [Commands](#available-commands)
     * [authors and reviewers](#for-authors-and-reviewers)
-    * [reviewers and delegates](#for-reviewers-and-delegate-reviewers)
+    * [reviewers and delegates](#for-reviewers-and-delegates)
     * [reviewers](#for-reviewers)
     * [Other / All](#other)
 * [Forward Port Workflow](#forward-port)
