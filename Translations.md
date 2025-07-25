@@ -1,4 +1,4 @@
-_From **Saturday 09 August 2025**, Odoo will no longer use Transifex. Please do not submit any more translations to Transifex by **Friday 01 August** so that the existing translations can be transitioned to our new translation service. This documentation will be updated with more information about the new translation flow soon_
+_From **Saturday 09 August 2025**, Odoo will no longer use Transifex. Please do not submit any more translations to Transifex by **Friday 01 August** so that the existing translations can be transitioned to our [new translations platform](https://translate.odoo.com/). This documentation will be updated with more information about the new translation flow soon_.
 
 Translating Odoo
 ================
