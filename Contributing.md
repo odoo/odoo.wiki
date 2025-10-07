@@ -73,7 +73,7 @@ Making Pull Requests
 Against which version should I submit a patch?
 ----------------------------------------------
 
-|What                              |15.0|16.0|17.0|18.0|master|
+|What                              |16.0|17.0|18.0|19.0|master|
 |----------------------------------|----|---|----|----|------|
 |Bug fix                           |❌   |✓  |✓   |✓   |❌     |
 |Localizations                     |❌   |✓  |✓   |✓   |✓     |
@@ -81,7 +81,7 @@ Against which version should I submit a patch?
 
 
 **Important:** **Please do NOT create pull requests with the same patch on multiple target branches.**
-Fixes made in LTS versions (currently 16.0, 17.0, 18.0) will be forward ported to upper versions. 
+Fixes made in LTS versions (currently 17.0, 18.0, 19.0) will be forward ported to upper versions. 
 
 
 
@@ -105,15 +105,15 @@ Changes in stable series must respect these guidelines:
 
 How can I translate Odoo in my language?
 ----------------------------------------
-The translations are managed on a different platform than GitHub and synchronised periodically. Do not create pull requests to change the translations.
+The translations are managed on a different platform than GitHub and synchronized periodically. Do not create pull requests to change the translations.
 
-The translations are currently handled on Transifex. See [Translations](https://github.com/odoo/odoo/wiki/Translations) page for details.
+The translations are currently handled in [Odoo's Weblate instance](https://translate.odoo.com/). See [Translations](https://github.com/odoo/odoo/wiki/Translations) page for details.
 
 How should I handle translatable content?
 -----------------------------------------
 In **stable versions**:
-* You MUST NOT modify existing terms (even to fix a typo) as it would break existing translations for people fetching the new source code.
-* You MAY add or delete existing terms but then MUST modify the related `.pot` file. Adding new terms is however NOT RECOMMENDED as may bring inconsistencies before being translated.
+* You MUST NOT modify existing terms (even to fix a typo) unless absolutely necessary as it would break existing translations for people fetching the new source code.
+* You MAY add or delete existing terms, but note that existing databases will need to update the language in their database to load the translation when its translation is completed and synced. New terms are auto-exported and synchronized weekly, so pot file updates SHOULD NOT be part of your pull request unless you are modifying a module not listed in [Odoo's Weblate instance](https://translate.odoo.com/).
 
 Corrections of the source terms should only be done in master version. If you want to correct a message in stable version (e.g. correct a typo), you can create a English -> English translation.
 
@@ -140,7 +140,7 @@ What is this Odoo-dev repository? Should I use it?
 
 The `odoo-dev/odoo` repository is an internal repository used by the R&D of Odoo to keep the main repository clean. If you are coming from Launchpad, this is the equivalent of the `~openerp-dev` repository.
 
-When forking Odoo to submit a patch, always use the `github.com/odoo/odoo` repository. Be also careful of the version you are branching as it will determine the history once the pull request will be realized (e.g.: `git checkout -b 13.0-my-branch odoo/13.0`).
+When forking Odoo to submit a patch, always use the `github.com/odoo/odoo` repository. Be also careful of the version you are branching as it will determine the history once the pull request will be realized (e.g.: `git checkout -b 18.0-my-branch odoo/18.0`).
 
 
 Meaning of labels
@@ -148,30 +148,35 @@ Meaning of labels
 
 - **blocked**: a fix or information from the author of the request is required before merging
 - **confirmed**: issue was validated by qualification team
-- **need review**: a second level of review is required
-- **Wishlist**: new feature, to discuss whether it will be integrated
-- **Framework**: PR or issue assigned to the javascript framework team (web client)
-- **ORM**: PR or issue assigned to the python framework team (ORM)
-- **Accounting**: PR or issue assigned to the accounting team
-- **Logistics**: PR or issue assigned to the logistic team (warehouse management, MRP, PoS, procurment..)
-- **Website**: PR or issue assigned to the website team (all website_* modules)
 - **Internationalization**: PR or issue about translating Odoo correctly
 - **Localization**: PR or issue about adapting Odoo to local rules (mainly the chart of accounts)
-- **Services**: PR or issue assigned to the services team (project, timesheet, planning, ...)
-- **Marketing**: PR or issue assigned to the marketing team (mass_mailing, elearning, crm, ...)
-- **Sales**: PR or issue related to the Sales team (sale, subscription, payment, sign)
-- **Human Resources**: PR or issue related to the HR team (hr_*, lunch, ...)
-- **web_editor**: PR or issue for the drag&drop website editor
-- **RFC**: Reserved label for Odoo asking feedback, usually for localization
+- **need review**: a second level of review is required
 - **Packaging**: PR or issue regarding packaged distributions of Odoo (.deb, .rpm, .exe, ...)
+- **RFC**: Reserved label for Odoo asking feedback, usually for localization
 - **Security**: Reserved label for security announcements
+- **Web editor**: PR or issue related to the drag & drop website editor
+- **Wishlist**: new feature, to discuss whether it will be integrated
+- **Accounting**: PR or issue for the accounting team
+- **Discuss**: PR or issue for the discuss team (channels, livechat, chatter)
+- **eCommerce**: PR or issue for the eCommerce team (website_sale)
+- **Framework**: PR or issue for the javascript framework team (web client)
+- **Human Resources**: PR or issue for the HR team (hr_*, lunch, ...)
+- **Logistics**: PR or issue for the logistic team (stock, MRP, purchase, quality, repair..)
+- **Marketing**: PR or issue for the marketing team (mass_mailing, elearning, events, crm, ...)
+- **ORM**: PR or issue for the python framework team (ORM)
+- **Payment**: PR or issue for the payment team (payment and its associated APIs)
+- **Point of Sale**: PR or issue for the POS team (point_of_sale and its corresponding pos_* APIs)
+- **Sales**: PR or issue for the Sales team
+- **Services**: PR or issue for the services team (project, timesheet, planning, ...)
+- **Studio**: PR or issue for the studio team
+- **Website**: PR or issue for the website team (all website_* modules except website_slides and website_event)
+- **VoIP**: PR or issue for the VoIP team
 
 ##### Special labels (bots)
 
 - **RD**: Internal pull request, by Odoo R&D team.
 - **OE**: PR created to solve an Odoo enterprise ticket
 - **CI**: PR passed the runbot tests
-- **r+**: PR positively reviewed by an acknoweledged Odoo employee, will be merged soon if build is green
 
 Credits
 -------
