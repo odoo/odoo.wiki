@@ -1,15 +1,14 @@
-_From **Saturday 09 August 2025**, Odoo will no longer use Transifex. Please do not submit any more translations to Transifex by **Friday 01 August** so that the existing translations can be transitioned to our [new translations platform](https://translate.odoo.com/). This documentation will be updated with more information about the new translation flow soon_.
+_As of **August 2025**, Odoo no longer uses Transifex. Please do not submit any more translations to Transifex as these translations will not be used and instead use our [new translations platform](https://translate.odoo.com/)._
 
 Translating Odoo
 ================
 
 Within Odoo source code, all translatable terms (master terms) are written in international English (language code en_US). The administrator of an Odoo instance can load additional languages from the official translations.
-As a result, the corresponding translations of all installed modules will be loaded in the database, and used to replace the default English terms in the application interface for users changing their preferred language.
+As a result, the corresponding translations of all installed modules will be loaded in the database and used to replace the default English terms in the application interface for users changing their preferred language.
 
-The easiest way to translate Odoo is to use the dedicated Translation interface on [Transifex](https://transifex.com/odoo/public).
-Please read the general [Transifex Documentation](http://docs.transifex.com/) before writing your first translation, as it includes very important advice for new translators.
+The easiest way to contribute to Odoo's translations is to use our dedicated [Weblate Translation platform](https://translate.odoo.com/). 
 
-Translating with Transifex
+Translating with Weblate
 --------------------------
 Transifex provides a web-based translation interface, which can be used to translate. Its main features are:
 * Web-based, accessible everywhere for anyone, and does not require any developer skill
@@ -17,48 +16,24 @@ Transifex provides a web-based translation interface, which can be used to trans
 * Provides collaborative reviewing features, and allows marking the terms that one thinks should be reviewed by other translators
 * Automatically synchronized with the source code files (.pot) containing the translations, removing the need for manual updates
 
-![transifex-join](https://user-images.githubusercontent.com/564822/44791036-05c9dd80-aba1-11e8-8918-b6372ceebbb7.png)
 
-After registering on Transifex, you can access the translations for any Odoo project on the [**organisation page**](https://www.transifex.com/organization/odoo)
-
-Links to the current Odoo translations:
-* [Version 18.0](https://www.transifex.com/odoo/odoo-18/)
-* [Version 17.0](https://www.transifex.com/odoo/odoo-17/)
-* [Version 16.0](https://www.transifex.com/odoo/odoo-16/)
-* [Documentation 18.0](https://www.transifex.com/odoo/odoo-18-doc/)
-* [Documentation 17.0](https://www.transifex.com/odoo/odoo-17-doc/)
-* [Documentation 16.0](https://www.transifex.com/odoo/odoo-16-doc/)
-
-![transifex-project](https://user-images.githubusercontent.com/564822/44791066-19754400-aba1-11e8-91cc-f97fc86f74b8.png)
-
-Translation teams on Transifex
+Translation teams on Weblate
 ------------------------------
-Every language is managed by a dedicated translation team. Anyone is free to join any translation team at any point.
+By default, when you sign up in the platform, you will be assigned to the **User** team. This allows you to submit translation suggestions for any language currently available in the projects. To request access to directly change translations, email translations@odoo.com.
+
+Every language is managed by a dedicated translation team.
 Within each team, members can have different roles:
-* **Translator**: free to join, can submit translation suggestions (this is your role when you initially join a team)
-* **Reviewer**: can approve translation suggestions from Translators
-* **Coordinator**: can manage the members of the team and appoint Reviewers
+* **Translator**: can change translations
+* **Reviewer**: can change translations and mark a translation as reviewed (i.e. verified that it is correct)
+* **Coordinator**: can manage the members of the team and appoint Reviewers and Translators
 
-Translators submit translation suggestions for any language and need the validation of reviewers before their translations are used in Odoo.
-
-If your language is not yet present in the [list of languages](https://www.transifex.com/odoo/teams/41243/) and you are motivated enough to manage the team, you can request the addition of this language (link on the list of languages).
+If your language is not yet present in the project you would like to translate and you are motivated enough to manage the team, you can request the addition of this language at translations@odoo.com.
 Do not request the addition of a localized version for the main country (e.g. no need for a `fr_FR` or `de_DE`) or localized version of a language  (e.g. `fr_BE`). We accept localized versions of a language but only to store the terms different than the master language (e.g. `fr`) and this should be submitted through a pull request on this repository.
 
-If no Coordinator is assigned to a language team, [contact us](https://www.transifex.com/messages/compose/mart_e/) to require the appointment of a coordinator.
 
-How to determine where a term comes from when in Odoo?
-------------------------------------------------------
-Install the module named **Transifex Integration** in your Odoo database. This adds a column **Transifex** in the tree view of the translations.
-
-![odoo-translate-transifex-fs8](https://user-images.githubusercontent.com/564822/44792359-0617a800-aba4-11e8-9248-03cca2c894e8.png)
-
-If a specific term from a view (e.g. a label) can not be found, use the action **Technical Translation** from the view where the term is present to access the list of translations from the displayed fields.
-
-![technical-translation-fs8](https://user-images.githubusercontent.com/564822/44791653-64438b80-aba2-11e8-8d7b-953ff2058f9b.png)
-
-How to determine where a term comes from when in Transifex?
+How to determine where a term comes from when using Weblate?
 -----------------------------------------------------------
-For a better translation, it is often useful to know the context in which a term is used. While this part requires more technical knowledge of Odoo, it can be useful to check Transifex indicates the source of the term. For this, check the **More info** section in the interface.
+For a better translation, it is often useful to know the context in which a term is used. While this part requires more technical knowledge of Odoo, it can be useful to check the "Source string location" of the term.
 
 ![transifex-occurence](https://cloud.githubusercontent.com/assets/564822/10880029/25b58cf0-8158-11e5-89d7-67908af4fdf4.png)
 
@@ -78,23 +53,15 @@ But in the end, the best way is often to check on a Odoo instance directly. To d
 
 Can I use my own translation software?
 --------------------------------------
-Yes! You can use [Transifex Client](http://docs.transifex.com/client/) to sync your .po files with our sample [.tx/config](https://gist.githubusercontent.com/mart-e/19754ea3bd81e5d67644/raw/5a1e07f0ba466b33c2dd42864209c87a5c1234e3/config) file.
-This will allow you to get and send the translations of all resources (modules) at once.
+Yes! But you will still need to upload your .po files within Weblate.
 
-Typical commands:
-
-* `tx pull -r "odoo-8.*" -l fr --mode reviewed` # get all reviewed translations for Odoo 8.0 in French
-* `tx pull -s -r "odoo-7.*"` # get all source terms (.pot) for Odoo 7.0
-* `tx push -s -r "odoo-8.crm" -l es` # send my Spanish translation suggestions for the crm module for Odoo 8.0
-
-Please refer to the [Transifex client documentation](http://docs.transifex.com/client/) for more information.
 
 When will my translations appear in the software (or in GitHub)?
 ----------------------------------------------------------------
 
-The translations are synchronised from Transifex to Github every Sunday. The availibility of the translation depends of the way your Odoo instance is installed:
+The translations are synchronized from Weblate to Github every few days. The availability of the translation depends of the way your Odoo instance is installed:
 - Hosted on odoo.com: automatically done on Monday or Tuesday
-- Source install: fetch the latest source from github
+- Source install: fetch the latest source from Github
 - Packaged install: download the latest [nightly builds](https://nightly.odoo.com) on Monday
 
 After updating the installation, an administrator has to reload the language in the menu **Settings > Languages > Add Language**.
@@ -108,13 +75,17 @@ It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributi
 
 How to translate my chart of account into multiple languages?
 -------------------------------------------------------------
-A localization module (named `l10n_*`) contains the list of accounts, journals, taxes in a defined country. Most terms (journals, taxes names...) present into the localizations are **not** translatable and the remaining ones (e.g. report names) are usually not in English and not translated (it's ok to just copy the source in your translation).
+A localization module (named `l10n_*`) contains the list of accounts, journals, taxes in a defined country. Most terms (journals, taxes names...) present into the localizations are typically translated in English (so developers who do not know the language can still understand it) and their corresponding official terms (i.e. in the country's language) are added in at development time to ensure correct term usage. These are considered special translations that are encoded within the code and are not available in Weblate.
 
-Some countries  (e.g. Belgium or Switzerland) have multiple official languages and these objects can be translated in some defined languages (check `l10n_be` or `l10n_ch` for practical implementation detail). The translations are however **not** published on Transifex as should be translatable only in the country's official languages. The translations files are located inside a `i18n_extra/` folder in the module tree.
+Some countries  (e.g. Belgium or Switzerland) have multiple official languages and these objects can be translated in some defined languages (check `l10n_be` or `l10n_ch` for practical implementation detail). In this case it is acceptable to pick a language to be the source language (i.e. you can translate it into English or leave it as one of the country's official languages) and then add the other languages as translations.
 
-* Find or create the translation inside the localization `i18n_extra`folder (e.g. the Dutch translations of `l10n_be` will be in `addons/l10n_be/i18n_extra/nl_BE.po`). If not present a template file (`.pot`) should be present to create the new translation.
-* Open the file using an external translation tool (e.g. [Poedit](https://poedit.net/)) and start translating
-* Once the translation done, [create a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) to submit your translations
+To submit translations for localizations please use the following steps:
+
+1. Find or create the translation inside the corresponding module.
+  - If it is in a `.csv` or `.xml` file, then modify the file directly and go to step 3.
+  - If it is in its localization `i18n` folder (e.g. the Dutch translations of `l10n_be` will be in `addons/l10n_be/i18n/nl.po`) either in a `.po` file or the `.pot` file, then go to step 2. If the corresponding language's po file is missing, then duplicate the corresponding `.pot` file to create the new translation.
+2. Open the file using an external translation tool (e.g. [Poedit](https://poedit.net/)) and start translating
+3. Once the translation done, [create a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) to submit your translations
 
 Translations License
 --------------------
