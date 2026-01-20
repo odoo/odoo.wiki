@@ -47,7 +47,7 @@ The existing bazaar branches were migrated to git using this [script](http://nig
 The branches of the main series are all present in the new repo under their usual names, with their complete history. You do not need to fetch them separately, they're all in the [odoo/odoo](https://github.com/odoo/odoo) repo: [6.1](https://github.com/odoo/odoo/tree/6.1), [7.0](https://github.com/odoo/odoo/tree/7.0), etc.
 > WARNING: **trunk** was renamed to **master**, according to git tradition.
 
-The commit messages of all revisions converted from bzr have been updated to include the **Launchpad bug URLs** (when present) as well as the **bzr rev-id**. Here is [an example](https://github.com/odoo/odoo/commit/8f43b7).
+The commit messages of all revisions converted from bzr have been updated to include the **Launchpad bug URLs** (when present) as well as the **bzr rev-id**. Here is [an example](https://github.com/odoo/odoo/commit/dc0e126b537d9539cf8132a414e7af81165547ad).
 
 **Important**: the authoritative branch for series 7.0 and later are those on GitHub. It would be too complicated for bug reports and pull requests on GitHub if that was not the case. Launchpad branches are not kept updated.
 
