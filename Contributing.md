@@ -101,7 +101,7 @@ Changes in stable series must respect these guidelines:
 * XML files (views, menus, default data, etc.) should only be changed if inevitable. When changed, the change must not be mandatory, i.e. the Python code must not depend on the change.
 * It is fine if a bugfix requires an explicit update, as long as it is safe for users who are not aware of it and do not perform the update.
 * Critical security fixes must not depend on an explicit module update to take effect, they must work with a simple pull + restart
-* Introducing new source terms (error messages, mail templates, view elements, etc.) should be reflected in the source terms of the module as explained [here](https://github.com/odoo/odoo/wiki/Translations#adding-new-terms-when-suggesting-fixes-in-stable-versions)
+* Introducing new source terms (error messages, mail templates, view elements, etc.) should be reflected in the source terms of the module as explained [here](https://github.com/odoo/odoo/wiki/Translations#is-it-possible-to-modify-source-terms-in-odoo)
 
 How can I translate Odoo in my language?
 ----------------------------------------
