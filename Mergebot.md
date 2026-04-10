@@ -159,6 +159,12 @@ commands allow tuning this behaviour:
   separately, so it is possible to have override rights on a status without even
   being a reviewer, and the other way around.
 
+* **remindme:`<version>`="\<message\>"**
+
+  robodoo will remind you your message by tagging you once the forward-port for
+  the given version is created.
+  Example: `remindme:master="Don't forget to remove unused methods."`
+
 Examples
 --------
 
