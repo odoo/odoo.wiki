@@ -10,7 +10,7 @@ The easiest way to contribute to Odoo's translations is to use our dedicated [We
 
 Translating with Weblate
 --------------------------
-Transifex provides a web-based translation interface, which can be used to translate. Its main features are:
+Weblate provides a web-based translation interface, which can be used to translate. Its main features are:
 * Web-based, accessible everywhere for anyone, and does not require any developer skill
 * Offers a Translation Memory that automatically translates similar terms present in other versions and modules
 * Provides collaborative reviewing features, and allows marking the terms that one thinks should be reviewed by other translators
