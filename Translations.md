@@ -33,7 +33,7 @@ How to determine where a string comes from when using Weblate?
 --------------------------------------------------------------
 For a better translation, it is often useful to know the context in which a string is used. While this part requires more technical knowledge of Odoo, it can be useful to check the **Source string location** of the string.
 
-<img width="479" height="809" alt="image" src="https://github.com/user-attachments/assets/129591af-9d5e-472e-868b-208d1ab14c2d" />
+<img width="479" height="809" alt="String information" src="https://github.com/user-attachments/assets/129591af-9d5e-472e-868b-208d1ab14c2d" />
 
 * **Source string description** contains the module the string comes from, in above example, the `account` module.
 * **Source string location** contains the reference (or list of references) where this string is used. Here are a few examples of references used in Odoo:
@@ -49,39 +49,41 @@ But in the end, the best way is often to check on an Odoo instance directly. To 
 
 Can I use my own translation software?
 --------------------------------------
-Yes! But you will still need to upload your .po files within Weblate.
+Yes! But you will still need to upload your `.po` files within Weblate. Check the Weblate documentation on how to download and upload translation files.
 
 
 When will my translations appear in the software (or in GitHub)?
 ----------------------------------------------------------------
 
-The translations are synchronized from Weblate to Github every few days. The availability of the translation depends of the way your Odoo instance is installed:
-- Hosted on odoo.com: automatically done on Monday or Tuesday
-- Source install: fetch the latest source from Github
-- Packaged install: download the latest [nightly builds](https://nightly.odoo.com) on Monday
+The translations are synchronized from Weblate to GitHub every weekend. The availability of the translation depends of the way your Odoo instance is installed:
+- **Hosted on `odoo.com` or Odoo.sh**: Translation updates are available on Monday or Tuesday the next week.
+- **Source install**: Fetch the latest sources from GitHub.
+- **Packaged install**: Download the latest [nightly builds](https://nightly.odoo.com) on Monday.
 
-After updating the installation, an administrator has to reload the language in the menu **Settings > Languages > Add Language**.
-![update-translation](https://user-images.githubusercontent.com/564822/176891259-c463cda1-e7f4-4649-9692-32b1dc423a7f.png)
+After updating the installation, an administrator has to reload the language in the menu **Settings > Translations > Languages**, by clicking **Update** next to the language. In order to overwrite the current translations, make sure to check **Overwrite Existing Terms**.
+
+**CAUTION:** Doing this will also overwrite translations you might have modified manually.
+
+<img width="982" height="318" alt="Update translations" src="https://github.com/user-attachments/assets/c4149c6b-80ac-4390-8c1e-ee90b273f379" />
 
 
-Is it possible to modify source terms in Odoo?
-----------------------------------------------
-We prefer not to do it for stable Odoo versions at all. Changing the source terms (even a simple typo) would discard every existing translation for this term.
-It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing source terms in the development version (`master`), however.
+Is it possible to modify source strings in Odoo?
+------------------------------------------------
+We prefer not to do it for stable Odoo versions at all. Changing the source strings (even a simple typo) would discard every existing translation for this string.
+
+It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing source strings in the development version (`master`), however.
 
 How to translate my chart of account into multiple languages?
 -------------------------------------------------------------
-A localization module (named `l10n_*`) contains the list of accounts, journals, taxes in a defined country. Most terms (journals, taxes names...) present into the localizations are typically translated in English (so developers who do not know the language can still understand it) and their corresponding official terms (i.e. in the country's language) are added in at development time to ensure correct term usage. These are considered special translations that are encoded within the code and are not available in Weblate.
+A localization module (named `l10n_*`) contains the list of accounts, journals, taxes, etc. in a specific country. Most strings (journals, tax names, etc.) present in the localizations are typically defined in English (so developers who do not know the language can still understand it) and their corresponding official terms (i.e. in the country's language(s)) are added in at development time to ensure correct term usage. These are considered special translations that are encoded within the code and are not available in Weblate. All non-official terms in the localization modules are available on Weblate.
 
-Some countries  (e.g. Belgium or Switzerland) have multiple official languages and these objects can be translated in some defined languages (check `l10n_be` or `l10n_ch` for practical implementation detail). In this case it is acceptable to pick a language to be the source language (i.e. you can translate it into English or leave it as one of the country's official languages) and then add the other languages as translations.
-
-To submit translations for localizations please use the following steps:
+To submit translations for localization terms, please use the following steps:
 
 1. Find or create the translation inside the corresponding module.
-  - If it is in a `.csv` or `.xml` file, then modify the file directly and go to step 3.
-  - If it is in its localization `i18n` folder (e.g. the Dutch translations of `l10n_be` will be in `addons/l10n_be/i18n/nl.po`) either in a `.po` file or the `.pot` file, then go to step 2. If the corresponding language's po file is missing, then duplicate the corresponding `.pot` file to create the new translation.
-2. Open the file using an external translation tool (e.g. [Poedit](https://poedit.net/)) and start translating
-3. Once the translation done, [create a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) to submit your translations
+   - If it is in a `.csv` or `.xml` file, then modify the file directly and go to step 3.
+   - If it is in a localization's `i18n` folder (e.g. the Dutch translations of `l10n_be` will be in `addons/l10n_be/i18n/nl.po`) either in a `.po` file or the `.pot` file, then go to step 2.
+2. Find the module on Weblate and submit your translation or suggestion there.
+3. Add/change the translation in the source file and [create a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) to submit your translations.
 
 Translations License
 --------------------
