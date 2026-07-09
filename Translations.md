@@ -4,7 +4,8 @@ Translating Odoo
 Within Odoo source code, all translatable strings (source strings) are written in American English (language code `en_US`). The administrator of an Odoo instance can load additional languages from the official translations.
 As a result, the corresponding translations of all installed modules will be loaded in the database and used to replace the default English strings in the application interface for users changing their preferred language.
 
-The easiest way to contribute to Odoo's translations is to use our dedicated [Weblate Translations platform](https://translate.odoo.com/). 
+The easiest way to contribute to Odoo's translations is to use our dedicated [Weblate Translations platform](https://translate.odoo.com/).
+
 
 Translating with Weblate
 ------------------------
@@ -27,6 +28,10 @@ Every language is managed by a dedicated **Translators** team, and optionally a 
 If your language is not yet present in the project you would like to translate and you are motivated enough to manage the team, you can request the addition of this language at translations@odoo.com.
 
 Do not request the addition of a localized version for the main country (e.g. no need for a `fr_FR` or `de_DE`) or localized version of a language  (e.g. `fr_BE`). We accept localized versions of a language but only to store the translations different than the master language (e.g. `fr`) and this should be submitted through a pull request on this repository.
+
+For all languages that we have an in-house translator for, you'll only be allowed to submit suggestions. These suggestions will be reviewed and validated and/or replicated in all relevant components by our translator. This setup helps us ensure consistency across all projects and components and maintain a smooth workflow.
+
+**Languages with in-house translators:** Arabic (`ar`), Chinese (Simplified) (`zh_CN`), Chinese (Traditional) (`zh_TW`), Czech (`cs`), Danish (`da`), Dutch (`nl`), Finnish (`fi`), French (`fr`), German (`de`), Hindi (`hi`), Indonesian (`id`), Italian (`it`), Japanese (`ja`), Korean (`ko`), Polish (`pl`), Portuguese (`pt`), Portuguese (Brazil) (`pt_BR`), Russian (`ru`), Spanish (`es`), Spanish (Latin America) (`es_419`), Swedish (`sv`), Thai (`th`), Turkish (`tr`)
 
 
 How to determine where a string comes from when using Weblate?
@@ -73,6 +78,7 @@ We prefer not to do it for stable Odoo versions at all. Changing the source stri
 
 It is okay to [make a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) on GitHub for changing source strings in the development version (`master`), however.
 
+
 How to translate my chart of account into multiple languages?
 -------------------------------------------------------------
 A localization module (named `l10n_*`) contains the list of accounts, journals, taxes, etc. in a specific country. Most strings (journals, tax names, etc.) present in the localizations are typically defined in English (so developers who do not know the language can still understand it) and their corresponding official terms (i.e. in the country's language(s)) are added in at development time to ensure correct term usage. These are considered special translations that are encoded within the code and are not available in Weblate. All non-official terms in the localization modules are available on Weblate.
@@ -84,6 +90,7 @@ To submit translations for localization terms, please use the following steps:
    - If it is in a localization's `i18n` folder (e.g. the Dutch translations of `l10n_be` will be in `addons/l10n_be/i18n/nl.po`) either in a `.po` file or the `.pot` file, then go to step 2.
 2. Find the module on Weblate and submit your translation or suggestion there.
 3. Add/change the translation in the source file and [create a Pull Request](https://github.com/odoo/odoo/wiki/Contributing#making-pull-requests) to submit your translations.
+
 
 Translations License
 --------------------
