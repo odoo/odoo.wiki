@@ -1,54 +1,50 @@
-_As of **August 2025**, Odoo no longer uses Transifex. Please do not submit any more translations to Transifex as these translations will not be used and instead use our [new translations platform](https://translate.odoo.com/)._
-
 Translating Odoo
 ================
 
-Within Odoo source code, all translatable terms (master terms) are written in international English (language code en_US). The administrator of an Odoo instance can load additional languages from the official translations.
-As a result, the corresponding translations of all installed modules will be loaded in the database and used to replace the default English terms in the application interface for users changing their preferred language.
+Within Odoo source code, all translatable strings (source strings) are written in American English (language code `en_US`). The administrator of an Odoo instance can load additional languages from the official translations.
+As a result, the corresponding translations of all installed modules will be loaded in the database and used to replace the default English strings in the application interface for users changing their preferred language.
 
-The easiest way to contribute to Odoo's translations is to use our dedicated [Weblate Translation platform](https://translate.odoo.com/). 
+The easiest way to contribute to Odoo's translations is to use our dedicated [Weblate Translations platform](https://translate.odoo.com/). 
 
 Translating with Weblate
---------------------------
+------------------------
 Weblate provides a web-based translation interface, which can be used to translate. Its main features are:
-* Web-based, accessible everywhere for anyone, and does not require any developer skill
-* Offers a Translation Memory that automatically translates similar terms present in other versions and modules
-* Provides collaborative reviewing features, and allows marking the terms that one thinks should be reviewed by other translators
-* Automatically synchronized with the source code files (.pot) containing the translations, removing the need for manual updates
+* It's web-based, accessible everywhere for anyone, and does not require any developer skills.
+* It offers a *Translation Memory* that can automatically translate identical strings present in other versions and modules.
+* It provides collaborative reviewing features, and allows marking the strings that one thinks should be reviewed by other translators.
+* It's automatically synchronized with the source code files (`.pot`) containing the translations, removing the need for manual updates.
 
 
 Translation teams on Weblate
-------------------------------
-By default, when you sign up in the platform, you will be assigned to the **User** team. This allows you to submit translation suggestions for any language currently available in the projects. To request access to directly change translations, email translations@odoo.com.
+----------------------------
+By default, when you sign up on the platform, you will be assigned to the **Suggesters** team. This allows you to submit translation suggestions for any language currently available in the projects. To request access to directly change translations, email translations@odoo.com.
 
-Every language is managed by a dedicated translation team.
-Within each team, members can have different roles:
-* **Translator**: can change translations
-* **Reviewer**: can change translations and mark a translation as reviewed (i.e. verified that it is correct)
-* **Coordinator**: can manage the members of the team and appoint Reviewers and Translators
+Every language is managed by a dedicated **Translators** team, and optionally a **Reviewers** team. Depending on the team, members can do the following:
+* **Translators** can change translations that are not marked as *Approved*.
+* **Reviewers** can change all translations and mark a translation as *Approved*. (i.e. verified that it is correct)
+* **Coordinators** can manage the members of the team and appoint *Translators* and/or *Reviewers*.
 
 If your language is not yet present in the project you would like to translate and you are motivated enough to manage the team, you can request the addition of this language at translations@odoo.com.
-Do not request the addition of a localized version for the main country (e.g. no need for a `fr_FR` or `de_DE`) or localized version of a language  (e.g. `fr_BE`). We accept localized versions of a language but only to store the terms different than the master language (e.g. `fr`) and this should be submitted through a pull request on this repository.
+
+Do not request the addition of a localized version for the main country (e.g. no need for a `fr_FR` or `de_DE`) or localized version of a language  (e.g. `fr_BE`). We accept localized versions of a language but only to store the translations different than the master language (e.g. `fr`) and this should be submitted through a pull request on this repository.
 
 
-How to determine where a term comes from when using Weblate?
------------------------------------------------------------
-For a better translation, it is often useful to know the context in which a term is used. While this part requires more technical knowledge of Odoo, it can be useful to check the "Source string location" of the term.
+How to determine where a string comes from when using Weblate?
+--------------------------------------------------------------
+For a better translation, it is often useful to know the context in which a string is used. While this part requires more technical knowledge of Odoo, it can be useful to check the **Source string location** of the string.
 
-![transifex-occurence](https://cloud.githubusercontent.com/assets/564822/10880029/25b58cf0-8158-11e5-89d7-67908af4fdf4.png)
+<img width="479" height="809" alt="image" src="https://github.com/user-attachments/assets/129591af-9d5e-472e-868b-208d1ab14c2d" />
 
-**Resource**: the module the term comes from, in above example, the "sale" module.
+* **Source string description** contains the module the string comes from, in above example, the `account` module.
+* **Source string location** contains the reference (or list of references) where this string is used. Here are a few examples of references used in Odoo:
+  * `model:ir.model.fields,field_description:purchase.field_purchase_order__date_approve`: The label of the **field** `date_approve` (Confirmation Date) on a purchase order.
+  * `model:ir.ui.view,arch_db:sale.view_order_form`: The content of the form **view** of a sales order.
+  * `model:ir.ui.menu,name:account.menu_finance_entries`: The name of the Accounting **menu**.
+  * `model:ir.model.fields.selection,name:crm.selection__crm_lead2opportunity_partner__name__convert`: One of the possible values in a **selection** field in the CRM app.
+  * `code:addons/hr/models/hr_employee.py:0`: A string inside **Python code** (e.g. an error message for the user). The path `addons/hr/models/hr_employee.py` indicates the file where it's defined.
+  *  `code:addons/project/static/src/js/tours/project.js:0` A string inside **JavaScript code** (e.g. button labels, dynamic content).
 
-**Occurrence**: the reference (or list of references) where this term is used. Here is a few example of references used in Odoo 9.0:
-  * model:ir.model.**fields**,field_description:purchase.field_purchase_order_date_order _the label of the field date_order from a purchase order_
-  * model:ir.ui.**view**,arch_db:sale.view_order_form _the content of the view of the sale order_
-  * model:ir.ui.**menu**,name:account.menu_finance_entries: _the name of the finance menu_
-  * model:ir.**filters**,name:crm.filter_usa_lead: _the search filter for leads from USA_
-  * model:ir.model.fields.**selection**,crm.selection__crm_lead2opportunity_partner__name__convert _one the possible value in a selection field of CRM_
-  * **code**:addons/hr/models/hr **.py**:0: _a text inside the python code (e.g. an error message for the user). The path `addons/hr/models/hr.py:119` indicates the file of hr module_
-  *  **code**:addons/project/static/src/js/project_form **.js**:0 _a text inside a javascript file (e.g. button labels, dynamic content).
-
-But in the end, the best way is often to check on a Odoo instance directly. To do so, the easiest is probably to use the [Runbot](http://runbot.odoo.com/runbot), where you can test the different Odoo installations with all modules installed.
+But in the end, the best way is often to check on an Odoo instance directly. To do so, the easiest is probably to use [Runbot](http://runbot.odoo.com/runbot), where you can test the different Odoo versions with all modules installed.
 
 
 Can I use my own translation software?
