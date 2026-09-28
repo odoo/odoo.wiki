@@ -19,7 +19,7 @@ When reporting an issue or creating a pull request, please **use the following t
 
 Impacted versions:
  
- - 17.0
+ - 20.0
  
 Steps to reproduce:
  
@@ -73,7 +73,7 @@ Making Pull Requests
 Against which version should I submit a patch?
 ----------------------------------------------
 
-|What                              |16.0|17.0|18.0|19.0|master|
+|What                              |17.0|18.0|19.0|20.0|master|
 |----------------------------------|----|---|----|----|------|
 |Bug fix                           |❌   |✓  |✓   |✓   |❌     |
 |Localizations                     |❌   |✓  |✓   |✓   |✓     |
@@ -81,7 +81,7 @@ Against which version should I submit a patch?
 
 
 **Important:** **Please do NOT create pull requests with the same patch on multiple target branches.**
-Fixes made in LTS versions (currently 17.0, 18.0, 19.0) will be forward ported to upper versions. 
+Fixes made in LTS versions (currently 18.0, 19.0, 20.0) will be forward ported to upper versions. 
 
 
 
