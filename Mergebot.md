@@ -356,7 +356,7 @@ forward-port resolving the conflicts.
 Alternatively, the pull request can be closed (and ignored) if it turns out
 redundant or unnecessary from this point onwards.
 
-### <span id="edition"></span>Edit a forward-port branch
+### <a name="edition"></a>Edit a forward-port branch
 A forward-port pull-request can be *edited* by pushing commits to its branch (either
 pushing new commits or editing and force-pushing commits). This puts the
 pull-request into a *semi-manual mode*:
