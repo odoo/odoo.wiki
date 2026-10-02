@@ -9,7 +9,7 @@
 * [Forward Port Workflow](#forward-port)
   * [Commands](#commands)
   * [Conflict](#interrupted-chain)
-  * [Edition of a forward-port PR](#edition)
+  * [Fix a failing forward-port PR](#edit-a-forward-port-branch)
 
 Introduction
 ------------
@@ -356,8 +356,8 @@ forward-port resolving the conflicts.
 Alternatively, the pull request can be closed (and ignored) if it turns out
 redundant or unnecessary from this point onwards.
 
-### <span id="edition"></span>Edition
-A forward-port pull-request can be *edited* by pushing commits to it (either
+### <span id="edition"></span>Edit a forward-port branch
+A forward-port pull-request can be *edited* by pushing commits to its branch (either
 pushing new commits or editing and force-pushing commits). This puts the
 pull-request into a *semi-manual mode*:
 
@@ -376,12 +376,12 @@ pull-request into a *semi-manual mode*:
 4. If the v17 runbot is green, a PR is created in v17.1.
 5. The v17.1 PR fails because of merge conflict, solve the conflict manually, then ask @robodoo to merge it.
 
-    > in PR v17.1, failed-then-fixed forwardport  
+    > in PR v17.1, failed-then-fixed forward-port  
     > @robodoo r+
 
     You will also need to r+ the v17 PR (so all PRs of the chain up to v17 are merged).  
 
-    > in PR v17, successful forwardport  
+    > in PR v17, successful forward-port  
     > @robodoo r+
 
 5. @robodoo will create a PR in version v17.2 based on the v17.1 port. To be exact, it's the v17.1 PR that is now being forward-ported and the v16 PR is closed.
