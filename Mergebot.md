@@ -70,23 +70,6 @@ A command string is a line **starting** with the mergebot's name (**robodoo**, `
   recommended to warn [the runbot team][runbot] to validate the
   findings and reset stagings.
 
-### For reviewers and delegates
-
-* **r+, review+**
-
-  Approves a PR.
-
-* **delegate+**
-
-  Shortcut for `delegate=<pr-author>`, the most common form of
-  delegation. Can be used to request a few fixes from an author but
-  then let them merge the PR at their convenience.
-
-* **delegate=\<users\>**
-
-  Gives these rights to the specified users (as a comma-separated list
-  of github usernames).
-
 #### merge method
 
 When a PR contains more than one commit, a merge method has to be selected
@@ -111,6 +94,23 @@ to tell the mergebot *how* to integrate it, these methods are:
 
   Squashes the entire PR to a single commit, using the PR title and body to
   create the commit message.
+
+### For reviewers and delegates
+
+* **r+, review+**
+
+  Approves a PR.
+
+* **delegate+**
+
+  Shortcut for `delegate=<pr-author>`, the most common form of
+  delegation. Can be used to request a few fixes from an author but
+  then let them merge the PR at their convenience.
+
+* **delegate=\<users\>**
+
+  Gives these rights to the specified users (as a comma-separated list
+  of github usernames).
 
 ### For Reviewers
 
