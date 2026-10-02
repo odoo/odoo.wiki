@@ -59,7 +59,7 @@ A command string is a line **starting** with the mergebot's name (**robodoo**, `
   **Note**: if you need to update the PR, it will automatically be
   reset and does not need to be reset.
 
-* **r(eview)-**
+* **r-, review-**
 
   Removes approval from a PR. Most useful after noticing an error or
   issue with the PR, to ensure it does not get needlessly staged (or
@@ -72,7 +72,7 @@ A command string is a line **starting** with the mergebot's name (**robodoo**, `
 
 ### For reviewers and delegates
 
-* **r(eview)+**
+* **r+, review+**
 
   Approves a PR.
 
@@ -170,7 +170,7 @@ Examples
 
 ### Simple
 
-1. @alice creates a PR, write a good commit message and asks a review to @bob
+1. @alice creates a PR, writes a good commit message and asks a review from @bob
 2. @bob writes a message to approve the PR
 
    > robodoo r+
@@ -178,7 +178,7 @@ Examples
 
 ### Delegation
 
-1. @alice creates a PR, write a good commit message and asks a review to @bob
+1. @alice creates a PR, writes a good commit message and asks a review from @bob
 2. @bob is not certain of the content and would like a second opinion from @carol (who is not an authorized reviewer)
 
    > robodoo delegate=carol
@@ -189,20 +189,20 @@ Examples
 
 ### Error
 
-1. @alice creates a PR, writes a good commit message and asks a review to @bob
+1. @alice creates a PR, writes a good commit message and asks a review from @bob
 2. @bob approves the PR with `r+`
-3. @robodoo tries to merge it but it fails (e.g. test fail or conflict after rebase); it posts a message on PR
+3. @robodoo tries to merge it but it fails (e.g. tests fail or merge conflict after rebase); it posts a message on the PR thread
 
    > Staging failed: ci/runbot failed on 4a0b13ed923
 4. @alice corrects the PR
-5. As the content has changed, @bob validates again the PR
+5. As the content has changed, @bob reviews the the PR again
 
-   > robodoo r+ please
+   > robodoo r+
 6. @robodoo rebases and merges the PR
 
-### Merge a community's contribution
+### Merge a community contribution
 
-1. @alice (community member) creates a PR and asks a review to @bob
+1. @alice (community member) creates a PR and asks a review from @bob
 2. @bob (reviewer) wants to slightly clean up the PR to apply code/commit [guidelines](https://www.odoo.com/documentation/master/contributing/development/coding_guidelines.html)
 3. As @alice, by default, [allows commits](https://blog.github.com/2016-09-07-improving-collaboration-with-forks/) in her branch when creating a PR, @bob can add the remote, fetch and checkout the branch (or, if he is lazy, use [an alias](https://github.com/mart-e/odoo-scripts/blob/039ce2358cb60387dfd00e302721f7c6edcbbe7d/git/config#L29-L72) to set in his `~/.gitconfig` to do the same)
 
@@ -220,7 +220,7 @@ Examples
 
 ### Multiple commits with a regular merge
 
-1. @alice creates a PR containing multiple commits, writes a good PR title and body and asks a review to @bob
+1. @alice creates a PR containing multiple commits, writes a good PR title and body, then asks a review from @bob
 2. @bob writes the following message to approve the PR
 
     > robodoo r+
@@ -240,7 +240,7 @@ Examples
 
 ### Multiple commits with a rebase and a merge commit
 
-1. @alice creates a PR containing multiple commits, writes a good PR title and body and asks a review to @bob
+1. @alice creates a PR containing multiple commits, writes a good PR title and body, then asks a review from @bob
 2. @bob writes the following message to set the merge  method and approves the PR
 
     > robodoo rebase-merge r+
@@ -248,7 +248,7 @@ Examples
 
 ### Multiple commits with a rebase and fast-forward
 
-1. @alice creates a PR with multiple commits and good commit messages. She asks a review to @bob
+1. @alice creates a PR with multiple commits and good commit messages. She asks a review from @bob
 2. @alice wants the commits to be fast-forwarded, she sets the merge method
 
     > robodoo rebase-ff
@@ -281,9 +281,9 @@ original ("source") pull request, and can be used by the author of that PR.
 
   Allows setting a forward port limit (e.g. `up to 12.0`): by default a pull request is forward-ported to all still-supported later versions. The limit is *inclusive*.
 
-  Forward-port can be disabled by providing the original PR's target as limit e.g. if the PR was created targeting 10.0, specifying `up to 10.0` will not do any forward-porting.
+  Forward-port can be disabled by providing the original PR's target as the limit e.g. if the PR was created targeting 10.0, specifying `up to 10.0` will not do any forward-porting.
 
-* **r(eview)+**
+* **r+, review+**
 
   Can be used on any forward-port. Will approve that forward-port and any
   non-detached ancestor (predecessor in the forward-port sequence). This
@@ -325,35 +325,38 @@ original ("source") pull request, and can be used by the author of that PR.
 #### Example:
 
 1. Create a branch in v16, create a PR.
-2. Follow the usual review process with @robodoo and with an optional forward-port command
+2. Follow the usual review process with @robodoo and with an optional forward-port command.
 
     > @robodoo up to saas-17.2 r+
 
-3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17
+3. As soon as the PR is merged, @robodoo will create a PR in version N + 1 (sticky version), in this case v17.
 4. If the v17 runbot is green, a PR is created in v17.1.
 5. If the v17.1 runbot is green, a PR is created in v17.2 (the specified limit).
-8. When the v17.2 runbot is green, you can proceed on the PR for v17.2: "@robodoo r+"
-9. Every forward port PR, from v17 to v17.2 will be merged
+8. When the v17.2 runbot is green, you can proceed on the PR for v17.2.
+
+    > @robodoo r+
+
+9. Every forward port PR, from v17 to v17.2 will be merged.
 
 ### Interrupted chain
-If runbot fails on a forward-port PR, the chain will get interrupted as the bot
+If runbot reports a test failure on a forward-port PR, the chain will get interrupted and mergebot
 awaits further action.
 
-If this is a false-positive runbot failure, you can just *rebuild*, as soon as
-runbot succeeds the forward-port will continue as if nothing had happened.
+If this is a false-positive test failure, you can just *rebuild* the failing test. As soon as
+runbot reports test success, the forward-port will continue as if nothing had happened.
 
 If this is a real failure, you will need to [edit the pull-request](#edition).
 
 ### Conflict
-If a conflict occurs while creating a forward-port PR, the chain will get
-*broken*, you [will have to edit it](#edition) to resolve the conflict, either
+If a conflict occurs while creating a forward-port PR, the chain gets
+*broken*. You [will have to edit the forward-port PR](#edition) to resolve the conflict, either
 in-place if there is a single commit or doing your own cherry-pick to re-do the
 forward-port resolving the conflicts.
 
 Alternatively, the pull request can be closed (and ignored) if it turns out
 redundant or unnecessary from this point onwards.
 
-### Edition
+### <span id="edition"></span>Edition
 A forward-port pull-request can be *edited* by pushing commits to it (either
 pushing new commits or editing and force-pushing commits). This puts the
 pull-request into a *semi-manual mode*:
@@ -365,10 +368,22 @@ pull-request into a *semi-manual mode*:
   descendants will automatically get updated to match
 
 #### Example:
-1. Create a branch in v16, create a PR and r+ it
-3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17
+1. Create a branch in v16, create a PR and complete review.
+
+    > @robodoo r+
+
+3. As soon as the PR is merged, the @robodoo will create a PR in version N + 1 (sticky version), in this case v17.
 4. If the v17 runbot is green, a PR is created in v17.1.
-4. If the v17.1 PR fails because of a merge conflict, solve the conflict manually and ask @robodoo to merge it when ready. You will also need to @robodoo r+ the v17 PR (so all PRs of the chain up to v17 are merged)
-5. The @robodoo will create a PR in version v17.2 based on the v17.1 port (in essence, it's the v17.1 PR that is now being forward-ported, the v16 PR is closed).
+5. The v17.1 PR fails because of merge conflict, solve the conflict manually, then ask @robodoo to merge it.
+
+    > in PR v17.1, failed-then-fixed forwardport  
+    > @robodoo r+
+
+    You will also need to r+ the v17 PR (so all PRs of the chain up to v17 are merged).  
+
+    > in PR v17, successful forwardport  
+    > @robodoo r+
+
+5. @robodoo will create a PR in version v17.2 based on the v17.1 port. To be exact, it's the v17.1 PR that is now being forward-ported and the v16 PR is closed.
 
 [runbot]: https://discord.com/channels/678381219515465750/704997651833159831
