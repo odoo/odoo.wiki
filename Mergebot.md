@@ -165,6 +165,11 @@ commands allow tuning this behaviour:
   the given version is created.
   Example: `remindme:master="Don't forget to remove unused methods."`
 
+* **help**
+
+  Request available commands based on the state of the PR and account permissions
+  of the requesting user.
+
 Examples
 --------
 
