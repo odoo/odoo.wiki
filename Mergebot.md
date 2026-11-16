@@ -165,6 +165,13 @@ commands allow tuning this behaviour:
   the given version is created.
   Example: `remindme:master="Don't forget to remove unused methods."`
 
+* **check**
+
+  Fetch or refresh PR information in the Mergebot cache.
+
+  Mergebot caches limited information about Github PRs to enforce data consistency while staging.
+  This data can desync, and you'll notice Mergebot ignores build status updates.
+
 * **help**
 
   Request available commands based on the state of the PR and account permissions
